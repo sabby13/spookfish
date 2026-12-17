@@ -12,13 +12,29 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Navigation (scroll-linked reveal; hidden at top) -->
-  <header class="site-header" id="site-header" aria-label="Primary navigation">
+  <!-- Frame 1: transparent nav (visible on load) -->
+  <header class="site-header site-header--frame1" id="site-header" aria-label="Primary navigation">
     <nav class="hero-nav" aria-label="Main">
       <a class="hero-nav-brand" href="#top" aria-label="Spookfish home">
         <img src="assets/spookfish_logo.png" alt="Spookfish" class="hero-nav-logo">
       </a>
-      <div class="hero-nav-links" id="nav-links">
+      <div class="hero-nav-links">
+        <a class="hero-nav-link" href="#top">HOME</a>
+        <a class="hero-nav-link" href="#capabilities">SECTORS</a>
+        <a class="hero-nav-link" href="#about">CAREERS</a>
+        <a class="hero-nav-link" href="#work">NEWS</a>
+        <a class="hero-nav-link" href="#contact">CONTACT</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Frame 2: solid black navbar (revealed on scroll) -->
+  <header class="site-header site-header--frame2" id="site-header-solid" aria-label="Primary navigation">
+    <nav class="hero-nav hero-nav--solid" aria-label="Main">
+      <a class="hero-nav-brand" href="#top" aria-label="Spookfish home">
+        <img src="assets/spookfish_heading.png" alt="Spookfish Innovations" class="hero-nav-heading">
+      </a>
+      <div class="hero-nav-links">
         <a class="hero-nav-link" href="#top">HOME</a>
         <a class="hero-nav-link" href="#capabilities">SECTORS</a>
         <a class="hero-nav-link" href="#about">CAREERS</a>
@@ -31,12 +47,27 @@
   <main>
     <!-- Hero -->
     <section class="hero" id="top">
-      <div class="hero-canvas-wrap" aria-hidden="true">
-        <canvas id="shader-canvas" class="hero-canvas"></canvas>
-      </div>
+      <div class="hero-sticky">
+        <div class="hero-canvas-wrap" aria-hidden="true">
+          <canvas id="shader-canvas" class="hero-canvas"></canvas>
+        </div>
 
-      <div class="hero-wordmark">
-        <img class="hero-wordmark-image" src="assets/spookfish_heading.png" alt="Spookfish Innovations">
+        <div class="hero-wordmark" id="hero-wordmark">
+          <img class="hero-wordmark-image" src="assets/spookfish_heading.png" alt="Spookfish Innovations">
+        </div>
+
+        <div class="hero-frame2" id="hero-frame2" aria-label="Spookfish hero">
+          <div class="hero-frame2-inner">
+            <h1 class="hero-frame2-title">
+              <span class="hero-frame2-line">Intelligent</span>
+              <span class="hero-frame2-line">Vision</span>
+              <span class="hero-frame2-line">Machines</span>
+            </h1>
+            <div class="hero-frame2-divider" aria-hidden="true"></div>
+            <p class="hero-frame2-tagline">Solving challenges using Machine Vision and AI</p>
+            <a class="hero-frame2-btn" href="#about">ABOUT</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -260,21 +291,50 @@
     // Apply initial theme to document
     applyTheme(theme);
 
-    // Scroll-linked nav reveal (0% invisible, ~10% faint, 25-30% fully visible)
-    function updateNavReveal() {
-      const progress = Math.min(Math.max(window.scrollY / window.innerHeight, 0), 1);
-      const t = Math.min(Math.max((progress - 0.10) / (0.30 - 0.10), 0), 1);
-      const opacity = t;
-      const translateY = -10 * (1 - t);
-      header.style.opacity = opacity.toFixed(3);
-      header.style.transform = `translateY(${translateY.toFixed(2)}px)`;
-      header.style.pointerEvents = progress > 0.12 ? 'auto' : 'none';
-      header.style.visibility = progress > 0.005 ? 'visible' : 'hidden';
+    // Scroll-linked Frame 1 -> Frame 2 transition
+    const frame1Nav = document.getElementById('site-header');
+    const frame2Nav = document.getElementById('site-header-solid');
+    const heroWordmark = document.getElementById('hero-wordmark');
+    const heroFrame2 = document.getElementById('hero-frame2');
+    const heroSection = document.getElementById('top');
+
+    function clamp(v, min, max) {
+      return Math.min(max, Math.max(min, v));
     }
 
-    window.addEventListener('scroll', updateNavReveal, { passive: true });
-    window.addEventListener('resize', updateNavReveal);
-    updateNavReveal();
+    function updateHeroTransition() {
+      const vh = window.innerHeight || 1;
+      const scrolled = window.scrollY || window.pageYOffset || 0;
+      const p = clamp(scrolled / (vh * 0.75), 0, 1);
+
+      // Wordmark: visible at 0, fades out by 0.45
+      const wordmarkT = clamp(p / 0.45, 0, 1);
+      const wordmarkOpacity = 1 - wordmarkT;
+      const wordmarkY = -24 * wordmarkT;
+      heroWordmark.style.opacity = wordmarkOpacity.toFixed(3);
+      heroWordmark.style.transform = `translateY(${wordmarkY.toFixed(2)}px)`;
+      heroWordmark.style.pointerEvents = wordmarkOpacity < 0.05 ? 'none' : 'auto';
+
+      // Black navbar: drops in from top (0.05 -> 0.35)
+      const navT = clamp((p - 0.05) / 0.30, 0, 1);
+      frame2Nav.style.opacity = navT.toFixed(3);
+      frame2Nav.style.transform = `translateY(${(-100 * (1 - navT)).toFixed(2)}%)`;
+      frame2Nav.style.pointerEvents = navT > 0.1 ? 'auto' : 'none';
+
+      // Frame 2 content: fades in after wordmark (0.35 -> 0.75)
+      const contentT = clamp((p - 0.35) / 0.40, 0, 1);
+      const contentOpacity = contentT;
+      const contentY = 18 * (1 - contentT);
+      heroFrame2.style.opacity = contentOpacity.toFixed(3);
+      heroFrame2.style.transform = `translateY(${contentY.toFixed(2)}px)`;
+      heroFrame2.style.pointerEvents = contentT > 0.2 ? 'auto' : 'none';
+    }
+
+    window.addEventListener('scroll', updateHeroTransition, { passive: true });
+    window.addEventListener('resize', updateHeroTransition);
+    updateHeroTransition();
+
+
 
     // Footer year
     document.getElementById('footer-year').textContent = new Date().getFullYear();
