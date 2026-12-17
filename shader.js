@@ -1,9 +1,9 @@
 /*
- * @sabby · OpenShaders
- * https://openshaders.com/@sabby
- * WebGL2 · JavaScript module
+ * @clappy · OpenShaders
+ * https://openshaders.com/@clappy
+ * WebGL2 · JavaScript module · ascii
  *
- * import { createShader } from "./sabby-shader.webgl.js";
+ * import { createShader } from "./clappy-shader.webgl.js";
  *
  * const shader = createShader(document.querySelector("canvas"), { theme: "dark" });
  * shader.setTheme("light");
@@ -30,40 +30,40 @@ uniform vec3 uDarkBackground;
 uniform vec3 uLightBackground;
 out vec4 fragColor;
 
-const float HUE = 0.18840611;
-const float HUE_SPREAD = -0.251839131;
-const float HUE_TRAVEL = 1.99666953;
-const float CHROMA = 0.169956267;
-const float LIGHTNESS = 0.526334167;
-const float COLOUR_CYCLE = 0.232922539;
-const float THETA = 2.14441085;
-const float SHEAR = 0.960905433;
-const float SHRINK = 0.951371014;
-const float LAYERS = 84.0;
-const float WARP_FREQ_X = 0.56787461;
-const float WARP_FREQ_Y = 2.13554764;
-const float WARP_AMP_X = 0.113412358;
-const float WARP_AMP_Y = 0.0344288349;
-const float ASPECT_X = 2.31659818;
-const float ASPECT_Y = 0.198665679;
-const float OFFSET_X = 0.374011815;
-const float OFFSET_Y = -0.00992899761;
-const float TILT = -0.245560572;
-const float ZOOM = 0.961268008;
-const float CENTRE_X = -0.197970077;
-const float CENTRE_Y = 0.538795412;
-const float GLOW_SIZE = 0.00211546058;
-const float FALLOFF = 0.316994637;
-const float VIGNETTE = 0.0643196926;
-const float FLOW_SPEED = 0.53719759;
+const float HUE = 0.629853964;
+const float HUE_SPREAD = 0.454297155;
+const float HUE_TRAVEL = 2.09108114;
+const float CHROMA = 0.144933686;
+const float LIGHTNESS = 0.608931184;
+const float COLOUR_CYCLE = 0.0934297666;
+const float THETA = 2.14721489;
+const float SHEAR = 0.96342957;
+const float SHRINK = 0.949227691;
+const float LAYERS = 70.0;
+const float WARP_FREQ_X = 0.349031776;
+const float WARP_FREQ_Y = 2.12976408;
+const float WARP_AMP_X = 0.129460633;
+const float WARP_AMP_Y = 0.0306036063;
+const float ASPECT_X = 2.08130932;
+const float ASPECT_Y = 0.174320921;
+const float OFFSET_X = 0.405616701;
+const float OFFSET_Y = 0.0510865115;
+const float TILT = 1.8329041;
+const float ZOOM = 1.18600094;
+const float CENTRE_X = -0.718714535;
+const float CENTRE_Y = 0.173943713;
+const float GLOW_SIZE = 0.00276415399;
+const float FALLOFF = 0.446174204;
+const float VIGNETTE = 0.0573872887;
+const float FLOW_SPEED = 0.40108183;
 const float FLOW_DIRECTION = 1.0;
-const float BREATH_RATE = 0.502179623;
-const float BREATH_AMOUNT = 0.109537773;
-const float PHASE = 88.1371307;
-const float ECHO = 0.0;
-const float ECHO_SHIFT = -0.184804559;
-const float SOFTNESS = 0.00140900549;
-const float LIGHT_SWING = 0.190619379;
+const float BREATH_RATE = 0.377808452;
+const float BREATH_AMOUNT = 0.0990960002;
+const float PHASE = 14.6402054;
+const float ECHO = 0.625768542;
+const float ECHO_SHIFT = 0.189611554;
+const float SOFTNESS = 0.00232256087;
+const float LIGHT_SWING = 0.175742432;
 
 const float TAU = 6.28318530718;
 
@@ -137,6 +137,64 @@ void main() {
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
 }
 `;
+
+const RARITY_SHADER = `#version 300 es
+precision highp float;
+
+uniform sampler2D tScene;
+uniform sampler2D tGlyphs;
+uniform vec2 iResolution;
+uniform float iTime;
+uniform float uLightMode;
+uniform vec3 uDarkBackground;
+uniform vec3 uLightBackground;
+uniform float uPixelRatio;
+out vec4 fragColor;
+
+const float uStrength = 0.890033424;
+const float uScale = 0.91491276;
+const float uSeed = 0.116059355;
+const float uGlyphCount = 10.0;
+
+const float TAU = 6.28318530718;
+const vec3 LUMA = vec3(0.2126, 0.7152, 0.0722);
+
+vec3 toInk(vec3 c) { return mix(c - uDarkBackground, uLightBackground - c, uLightMode); }
+vec3 fromInk(vec3 ink) { return mix(uDarkBackground + ink, uLightBackground - ink, uLightMode); }
+vec3 sceneInk(vec2 uv) { return toInk(texture(tScene, clamp(uv, 0.0, 1.0)).rgb); }
+
+vec3 ascii(vec2 frag) {
+  vec2 cellPx = vec2(0.62, 1.0) * floor(uScale * 9.0 * uPixelRatio + 0.5);
+  vec2 cell = floor(frag / cellPx);
+  vec2 centre = (cell + 0.5) * cellPx;
+  vec3 ink = vec3(0.0);
+  ink += sceneInk(centre / iResolution) * 2.0;
+  ink += sceneInk((centre + cellPx * vec2(0.3, 0.3)) / iResolution);
+  ink += sceneInk((centre + cellPx * vec2(-0.3, 0.3)) / iResolution);
+  ink += sceneInk((centre + cellPx * vec2(0.3, -0.3)) / iResolution);
+  ink += sceneInk((centre + cellPx * vec2(-0.3, -0.3)) / iResolution);
+  ink /= 6.0;
+  float level = pow(clamp(dot(ink, LUMA) * (0.9 + 0.3 * uStrength), 0.0, 1.0), 0.9);
+  float glyph = floor(level * (uGlyphCount - 1.0) + 0.5);
+  vec2 local = (frag - cell * cellPx) / cellPx;
+  vec2 atlas = vec2((glyph + local.x) / uGlyphCount, local.y);
+  float mask = texture(tGlyphs, atlas).r;
+  vec3 under = sceneInk(frag / iResolution) * 0.45;
+  return under + ink * mask * (1.0 + 0.7 * uLightMode);
+}
+
+void main() {
+  vec2 frag = gl_FragCoord.xy;
+  vec3 ink = ascii(frag);
+  vec3 color = fromInk(clamp(ink, 0.0, 1.0));
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const GLYPHS = " .:;+*oO8@";
+const GLYPH_CELL = { width: 48, height: 80 };
+const GLYPH_MIP_LEVELS = 5;
+const GLYPH_FONT = "500 62px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
 
 const MAX_PIXELS = 2400000;
 const THEME_EASE = 7;
@@ -302,6 +360,55 @@ function uniforms(gl, program, names) {
   return Object.fromEntries(names.map((name) => [name, gl.getUniformLocation(program, name)]));
 }
 
+function createGlyphAtlas() {
+  const width = GLYPH_CELL.width * GLYPHS.length, height = GLYPH_CELL.height;
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const context = canvas.getContext("2d", { willReadFrequently: true });
+  if (!context) throw new Error("A 2D canvas context is needed to draw the glyph atlas.");
+  context.fillStyle = "#000";
+  context.fillRect(0, 0, width, height);
+  context.fillStyle = "#fff";
+  context.textAlign = "center";
+  context.textBaseline = "middle";
+  context.font = GLYPH_FONT;
+  for (let i = 0; i < GLYPHS.length; i++) {
+    context.fillText(GLYPHS[i], i * GLYPH_CELL.width + GLYPH_CELL.width / 2, height / 2 + height * 0.04);
+  }
+  const levels = [context.getImageData(0, 0, width, height).data];
+  for (let level = 1, w = width, h = height; level < GLYPH_MIP_LEVELS; level++) {
+    const source = levels[level - 1];
+    const next = new Uint8ClampedArray((w / 2) * (h / 2) * 4);
+    for (let y = 0; y < h / 2; y++) {
+      for (let x = 0; x < w / 2; x++) {
+        const a = (y * 2 * w + x * 2) * 4, b = a + 4, c = a + w * 4, d = c + 4;
+        for (let ch = 0; ch < 4; ch++) next[(y * (w / 2) + x) * 4 + ch] = (source[a + ch] + source[b + ch] + source[c + ch] + source[d + ch] + 2) >> 2;
+      }
+    }
+    levels.push(next);
+    w /= 2; h /= 2;
+  }
+  return { width, height, levels };
+}
+
+function uploadGlyphAtlas(gl) {
+  const atlas = createGlyphAtlas();
+  const texture = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, texture);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 1);
+  atlas.levels.forEach((pixels, level) => {
+    gl.texImage2D(gl.TEXTURE_2D, level, gl.RGBA, atlas.width >> level, atlas.height >> level, 0, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
+  });
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 0);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAX_LEVEL, atlas.levels.length - 1);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  return texture;
+}
+
 export function createShader(canvas, options = {}) {
   const gl = canvas.getContext("webgl2", { alpha: false, antialias: false, depth: false, stencil: false });
   if (!gl) throw new Error("WebGL2 is not available in this browser.");
@@ -310,6 +417,17 @@ export function createShader(canvas, options = {}) {
 
   const field = compile(gl, FIELD_SHADER);
   const fieldUniforms = uniforms(gl, field, ["iResolution", "iTime", "uLightMode", "uDarkBackground", "uLightBackground"]);
+  const post = compile(gl, RARITY_SHADER);
+  const postUniforms = uniforms(gl, post, ["tScene", "tGlyphs", "iResolution", "iTime", "uLightMode", "uDarkBackground", "uLightBackground", "uPixelRatio"]);
+  const framebuffer = gl.createFramebuffer();
+  const scene = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, scene);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  let sceneWidth = 0, sceneHeight = 0;
+  const glyphs = uploadGlyphAtlas(gl);
 
   const setFrame = (locations, time, theme) => {
     gl.uniform2f(locations.iResolution, canvas.width, canvas.height);
@@ -319,13 +437,48 @@ export function createShader(canvas, options = {}) {
     gl.uniform3fv(locations.uLightBackground, light);
   };
 
-  return animate(options, (time, theme, _pixelRatio) => {
+  return animate(options, (time, theme, pixelRatio) => {
     const { width, height } = canvas;
     gl.viewport(0, 0, width, height);
-    gl.useProgram(field);
-    setFrame(fieldUniforms, time, theme);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (sceneWidth !== width || sceneHeight !== height) {
+      sceneWidth = width;
+      sceneHeight = height;
+      gl.bindTexture(gl.TEXTURE_2D, scene);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, width, height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, scene, 0);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    }
+    const drawThemed = (mode) => {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
+      gl.useProgram(field);
+      setFrame(fieldUniforms, time, mode);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+
+      gl.useProgram(post);
+      setFrame(postUniforms, time, mode);
+      gl.uniform1f(postUniforms.uPixelRatio, pixelRatio);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, scene);
+      gl.uniform1i(postUniforms.tScene, 0);
+      gl.activeTexture(gl.TEXTURE1);
+      gl.bindTexture(gl.TEXTURE_2D, glyphs);
+      gl.uniform1i(postUniforms.tGlyphs, 1);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+    if (theme <= 0 || theme >= 1) { drawThemed(theme); return; }
+    drawThemed(0);
+    gl.enable(gl.BLEND);
+    gl.blendColor(0, 0, 0, theme);
+    gl.blendFunc(gl.CONSTANT_ALPHA, gl.ONE_MINUS_CONSTANT_ALPHA);
+    drawThemed(1);
+    gl.disable(gl.BLEND);
   }, canvas, () => {
     gl.deleteProgram(field);
+    gl.deleteProgram(post);
+    gl.deleteFramebuffer(framebuffer);
+    gl.deleteTexture(scene);
+    gl.deleteTexture(glyphs);
   }, Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE), gl.getParameter(gl.MAX_RENDERBUFFER_SIZE)));
 }
