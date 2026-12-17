@@ -310,7 +310,7 @@ html[data-theme="light"] .icon-moon { display: none; }
   padding-top: 120px;
   padding-bottom: 72px;
   overflow: hidden;
-  background: #090909;
+  background: #0b1020;
 }
 
 html[data-theme="light"] .hero {
@@ -340,20 +340,20 @@ html[data-theme="light"] .hero {
 .hero-overlay--bottom {
   background:
     linear-gradient(to top,
-      rgba(9, 9, 9, 0.96) 0%,
-      rgba(9, 9, 9, 0.72) 18%,
-      rgba(9, 9, 9, 0.28) 42%,
-      rgba(9, 9, 9, 0.06) 68%,
-      rgba(9, 9, 9, 0.10) 100%);
+      rgba(11, 16, 32, 0.96) 0%,
+      rgba(11, 16, 32, 0.72) 18%,
+      rgba(11, 16, 32, 0.28) 42%,
+      rgba(11, 16, 32, 0.06) 68%,
+      rgba(11, 16, 32, 0.10) 100%);
 }
 
 .hero-overlay--left {
   background:
     linear-gradient(to right,
-      rgba(9, 9, 9, 0.78) 0%,
-      rgba(9, 9, 9, 0.52) 28%,
-      rgba(9, 9, 9, 0.12) 58%,
-      rgba(9, 9, 9, 0.0) 78%);
+      rgba(11, 16, 32, 0.78) 0%,
+      rgba(11, 16, 32, 0.52) 28%,
+      rgba(11, 16, 32, 0.12) 58%,
+      rgba(11, 16, 32, 0.0) 78%);
 }
 
 html[data-theme="light"] .hero-overlay--bottom {
@@ -377,14 +377,14 @@ html[data-theme="light"] .hero-overlay--left {
 
 .hero-canvas-wrap.shader-fallback {
   background:
-    radial-gradient(ellipse 80% 60% at 70% 40%, rgba(230, 193, 106, 0.28), transparent 70%),
-    radial-gradient(ellipse 50% 50% at 30% 70%, rgba(180, 120, 60, 0.18), transparent 70%),
-    #090909;
+    radial-gradient(ellipse 80% 60% at 70% 40%, rgba(200, 32, 39, 0.30), transparent 70%),
+    radial-gradient(ellipse 50% 50% at 30% 70%, rgba(33, 143, 181, 0.12), transparent 70%),
+    #0b1020;
 }
 html[data-theme="light"] .hero-canvas-wrap.shader-fallback {
   background:
-    radial-gradient(ellipse 80% 60% at 70% 40%, rgba(230, 193, 106, 0.25), transparent 70%),
-    radial-gradient(ellipse 50% 50% at 30% 70%, rgba(210, 170, 120, 0.2), transparent 70%),
+    radial-gradient(ellipse 80% 60% at 70% 40%, rgba(200, 32, 39, 0.18), transparent 70%),
+    radial-gradient(ellipse 50% 50% at 30% 70%, rgba(33, 143, 181, 0.10), transparent 70%),
     #f5f3ef;
 }
 

@@ -30,11 +30,7 @@ uniform vec3 uDarkBackground;
 uniform vec3 uLightBackground;
 out vec4 fragColor;
 
-const float HUE = 0.629853964;
-const float HUE_SPREAD = 0.454297155;
 const float HUE_TRAVEL = 2.09108114;
-const float CHROMA = 0.144933686;
-const float LIGHTNESS = 0.608931184;
 const float COLOUR_CYCLE = 0.0934297666;
 const float THETA = 2.14721489;
 const float SHEAR = 0.96342957;
@@ -67,16 +63,41 @@ const float LIGHT_SWING = 0.175742432;
 
 const float TAU = 6.28318530718;
 
-vec3 oklchToLinear(float L, float C, float h) {
-  float a = C * cos(h), b = C * sin(h);
-  float l_ = L + 0.3963377774 * a + 0.2158037573 * b;
-  float m_ = L - 0.1055613458 * a - 0.0638541728 * b;
-  float s_ = L - 0.0894841775 * a - 1.2914855480 * b;
-  vec3 lms = vec3(l_, m_, s_);
-  lms = lms * lms * lms;
-  return mat3(4.0767416621, -1.2684380046, -0.0041960863,
-              -3.3077115913, 2.6097574011, -0.7034186147,
-              0.2309699292, -0.3413193965, 1.7076147010) * lms;
+// Spookfish palette (linear RGB). Dominant: crimson red. Accents: steel blue, navy, charcoal.
+const vec3 SF_CRIMSON       = vec3(0.5776, 0.0540, 0.0600);  // #C82027 tuned linear
+const vec3 SF_CRIMSON_DEEP  = vec3(0.2600, 0.0180, 0.0220);  // deep crimson shadow
+const vec3 SF_CRIMSON_BRIGHT= vec3(0.8200, 0.1100, 0.1050);  // brighter red
+const vec3 SF_RED_MUTED     = vec3(0.5200, 0.0850, 0.0820);  // desaturated red
+const vec3 SF_NAVY          = vec3(0.0120, 0.0280, 0.0850);  // #0A1633
+const vec3 SF_CHARCOAL      = vec3(0.0400, 0.0400, 0.0420);  // #222222
+const vec3 SF_STEEL_BLUE    = vec3(0.0450, 0.2400, 0.4200);  // #218FB5
+
+vec3 spookfishPalette(float k) {
+  // ~60% crimson family, ~15% muted red/bright red, ~12% dark navy/charcoal, ~13% subtle steel blue
+  vec3 c;
+  if (k < 0.30) {
+    c = mix(SF_CRIMSON_DEEP, SF_CRIMSON, smoothstep(0.0, 1.0, k / 0.30));
+  } else if (k < 0.60) {
+    c = mix(SF_CRIMSON, SF_CRIMSON_BRIGHT, smoothstep(0.0, 1.0, (k - 0.30) / 0.30));
+  } else if (k < 0.74) {
+    c = mix(SF_CRIMSON_BRIGHT, SF_RED_MUTED, smoothstep(0.0, 1.0, (k - 0.60) / 0.14));
+  } else if (k < 0.84) {
+    // dip through dark navy/charcoal to avoid pink/purple when approaching blue
+    float t = (k - 0.74) / 0.10;
+    c = mix(SF_RED_MUTED, SF_NAVY, smoothstep(0.0, 1.0, t));
+  } else if (k < 0.94) {
+    // occasional subtle steel blue region
+    float t = (k - 0.84) / 0.10;
+    c = mix(SF_NAVY, SF_STEEL_BLUE, smoothstep(0.0, 0.6, t));
+    c = mix(c, SF_CHARCOAL, smoothstep(0.6, 1.0, t));
+  } else {
+    // return to deep crimson
+    float t = (k - 0.94) / 0.06;
+    c = mix(SF_CHARCOAL, SF_CRIMSON_DEEP, smoothstep(0.0, 1.0, t));
+  }
+  // subtle light-swing to preserve dimensional variation (no hue shift)
+  float lift = 0.88 + 0.24 * k;
+  return c * lift;
 }
 
 float blueNoise(vec2 p, float frame) {
@@ -96,8 +117,6 @@ void main() {
 
   mat2 fold = mat2(cos(THETA), sin(THETA), -SHEAR, cos(THETA));
 
-  float hue0 = HUE * TAU;
-  float hue1 = hue0 + HUE_SPREAD * TAU;
   vec3 color = vec3(0.0);
 
   for (float i = 1.0; i <= 96.0; i += 1.0) {
@@ -117,7 +136,7 @@ void main() {
 
     float r = length(u);
     float k = sin(i * COLOUR_CYCLE + t * 1.2 + r * HUE_TRAVEL) * 0.5 + 0.5;
-    vec3 tint = clamp(oklchToLinear(LIGHTNESS + LIGHT_SWING * k, CHROMA * (0.75 + 0.35 * k), mix(hue0, hue1, k)), 0.0, 1.0);
+    vec3 tint = clamp(spookfishPalette(k), 0.0, 1.0);
     color += glow * tint * exp2(-r * FALLOFF);
   }
 
