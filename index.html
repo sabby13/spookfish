@@ -7,45 +7,24 @@
   <title>Spookfish — Illuminate the unseen</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600&family=Montserrat:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/canva-sans" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Navigation (hidden on initial load; revealed by later scroll animation) -->
-  <header class="site-header is-hidden-intro" id="site-header">
-    <nav class="nav container">
-      <a class="brand" href="#" aria-label="Spookfish home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 2C7.2 2 3.5 5.8 3 10.5C2.7 13.2 3.6 15.9 5.5 17.8C6.7 19 7 20.2 7 21.5V22H10V20C10 18.5 9.2 17.2 7.9 16.2C6.5 15.1 5.7 13.4 5.9 11.5C6.3 8.2 9 5.5 12.3 5.1C16.5 4.6 20 7.9 20 12C20 14.1 19.2 16 17.8 17.4C16.7 18.5 16 20 16 21.5V22H19V21C19 20 19.5 19.1 20.2 18.2C21.9 16.2 22.8 13.6 22.5 10.8C22 5.9 17.5 2 12 2Z" fill="currentColor" opacity="0.9"/>
-            <circle cx="9" cy="11" r="1.5" fill="currentColor"/>
-            <circle cx="15" cy="11" r="1.5" fill="currentColor"/>
-            <path d="M9 15.5C9 15.5 10.2 17 12 17C13.8 17 15 15.5 15 15.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-          </svg>
-        </span>
-        <span class="brand-name">spookfish</span>
+  <!-- Navigation (scroll-linked reveal; hidden at top) -->
+  <header class="site-header" id="site-header" aria-label="Primary navigation">
+    <nav class="hero-nav" aria-label="Main">
+      <a class="hero-nav-brand" href="#top" aria-label="Spookfish home">
+        <img src="assets/spookfish_logo.png" alt="Spookfish" class="hero-nav-logo">
       </a>
-
-      <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
-        <span></span><span></span>
-      </button>
-
-      <div class="nav-links" id="nav-links">
-        <a class="nav-link" href="#work">Work</a>
-        <a class="nav-link" href="#capabilities">Capabilities</a>
-        <a class="nav-link" href="#about">About</a>
-        <a class="nav-link nav-link--pill" href="#contact">Let's talk</a>
+      <div class="hero-nav-links" id="nav-links">
+        <a class="hero-nav-link" href="#top">HOME</a>
+        <a class="hero-nav-link" href="#capabilities">SECTORS</a>
+        <a class="hero-nav-link" href="#about">CAREERS</a>
+        <a class="hero-nav-link" href="#work">NEWS</a>
+        <a class="hero-nav-link" href="#contact">CONTACT</a>
       </div>
-
-      <button class="theme-toggle" id="theme-toggle" aria-label="Switch to light theme" title="Toggle theme">
-        <svg class="icon icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4"></circle>
-          <path d="M12 2v2.5M12 19.5V22M4.22 4.22l1.77 1.77M17.01 17.01l1.77 1.77M2 12h2.5M19.5 12H22M4.22 19.78l1.77-1.77M17.01 6.99l1.77-1.77"></path>
-        </svg>
-        <svg class="icon icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3c.2 0 .4 0 .6.02A7 7 0 0 0 21 12.17c0 .21.01.41 0 .62Z"></path>
-        </svg>
-      </button>
     </nav>
   </header>
 
@@ -56,9 +35,8 @@
         <canvas id="shader-canvas" class="hero-canvas"></canvas>
       </div>
 
-      <div class="hero-wordmark" aria-label="Spookfish Innovations">
-        <p class="hero-wordmark-title" id="wordmark-title">SPOOKFISH</p>
-        <p class="hero-wordmark-subtitle" id="wordmark-subtitle" aria-hidden="true">INNOVATIONS</p>
+      <div class="hero-wordmark">
+        <img class="hero-wordmark-image" src="assets/spookfish_heading.png" alt="Spookfish Innovations">
       </div>
     </section>
 
@@ -248,20 +226,16 @@
     import { createShader } from './shader.js';
 
     const canvas = document.getElementById('shader-canvas');
-    const toggle = document.getElementById('theme-toggle');
     const header = document.getElementById('site-header');
-    const menuToggle = document.getElementById('menu-toggle');
-    const navLinks = document.getElementById('nav-links');
     const root = document.documentElement;
 
     // Read initial theme from localStorage or default to dark
     const stored = localStorage.getItem('spookfish-theme');
     let theme = stored === 'light' ? 'light' : 'dark';
 
-    function applyTheme(next, { animate = true } = {}) {
+    function applyTheme(next) {
       theme = next;
       root.dataset.theme = next;
-      toggle.setAttribute('aria-label', next === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
       localStorage.setItem('spookfish-theme', next);
       if (shader) shader.setTheme(next);
     }
@@ -284,74 +258,26 @@
     }
 
     // Apply initial theme to document
-    applyTheme(theme, { animate: false });
+    applyTheme(theme);
 
-    // Theme toggle
-    toggle.addEventListener('click', () => {
-      applyTheme(theme === 'dark' ? 'light' : 'dark');
-    });
-
-    // Sticky header state
-    function onScroll() {
-      header.classList.toggle('is-scrolled', window.scrollY > 10);
+    // Scroll-linked nav reveal (0% invisible, ~10% faint, 25-30% fully visible)
+    function updateNavReveal() {
+      const progress = Math.min(Math.max(window.scrollY / window.innerHeight, 0), 1);
+      const t = Math.min(Math.max((progress - 0.10) / (0.30 - 0.10), 0), 1);
+      const opacity = t;
+      const translateY = -10 * (1 - t);
+      header.style.opacity = opacity.toFixed(3);
+      header.style.transform = `translateY(${translateY.toFixed(2)}px)`;
+      header.style.pointerEvents = progress > 0.12 ? 'auto' : 'none';
+      header.style.visibility = progress > 0.005 ? 'visible' : 'hidden';
     }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
 
-    // Mobile menu
-    menuToggle.addEventListener('click', () => {
-      const open = header.classList.toggle('menu-open');
-      menuToggle.setAttribute('aria-expanded', String(open));
-      menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-      document.body.classList.toggle('nav-lock', open);
-    });
-
-    // Close mobile menu when a nav link is clicked
-    navLinks.querySelectorAll('a').forEach((a) => {
-      a.addEventListener('click', () => {
-        header.classList.remove('menu-open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.setAttribute('aria-label', 'Open menu');
-        document.body.classList.remove('nav-lock');
-      });
-    });
+    window.addEventListener('scroll', updateNavReveal, { passive: true });
+    window.addEventListener('resize', updateNavReveal);
+    updateNavReveal();
 
     // Footer year
     document.getElementById('footer-year').textContent = new Date().getFullYear();
-
-    // Keep hero wordmark subtitle width aligned to the title
-    const wordmarkTitle = document.getElementById('wordmark-title');
-    const wordmarkSubtitle = document.getElementById('wordmark-subtitle');
-    function alignWordmark() {
-      if (!wordmarkTitle || !wordmarkSubtitle) return;
-      wordmarkSubtitle.style.fontSize = '';
-      wordmarkSubtitle.style.letterSpacing = '';
-      const titleWidth = wordmarkTitle.getBoundingClientRect().width;
-      // Tune subtitle tracking so its total width matches the title width
-      const text = wordmarkSubtitle.textContent.trim();
-      const len = text.length;
-      let size = parseFloat(getComputedStyle(wordmarkTitle).fontSize) * 0.18;
-      wordmarkSubtitle.style.fontSize = size + 'px';
-      // width ~= len * glyphWidthApprox + (len-1) * tracking; approximate glyphWidth as 0.62 * size
-      // solve for tracking: tracking = (titleWidth - len * 0.62 * size) / (len - 1)
-      const tracking = Math.max(2, (titleWidth - len * 0.62 * size) / (len - 1));
-      wordmarkSubtitle.style.letterSpacing = tracking + 'px';
-      wordmarkSubtitle.style.textIndent = tracking + 'px';
-      // second pass refine using measured width
-      const actual = wordmarkSubtitle.getBoundingClientRect().width;
-      if (actual > 0) {
-        const diff = titleWidth - actual;
-        const adjust = diff / (len - 1);
-        const nextTracking = Math.max(2, tracking + adjust);
-        wordmarkSubtitle.style.letterSpacing = nextTracking + 'px';
-        wordmarkSubtitle.style.textIndent = nextTracking + 'px';
-      }
-    }
-    alignWordmark();
-    window.addEventListener('resize', alignWordmark);
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(alignWordmark);
-    }
 
     // Reveal on scroll (subtle)
     const revealTargets = document.querySelectorAll('.capability-card, .value-item, .statement-visual, .statement-content, .section-header, .cta-inner');
