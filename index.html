@@ -12,27 +12,12 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Frame 1: transparent nav (visible on load) -->
-  <header class="site-header site-header--frame1" id="site-header" aria-label="Primary navigation">
+  <!-- Single navigation (stays fixed); black strip slides in behind on scroll -->
+  <header class="site-header" id="site-header" aria-label="Primary navigation">
+    <div class="nav-black-strip" id="nav-black-strip" aria-hidden="true"></div>
     <nav class="hero-nav" aria-label="Main">
       <a class="hero-nav-brand" href="#top" aria-label="Spookfish home">
         <img src="assets/spookfish_logo.png" alt="Spookfish" class="hero-nav-logo">
-      </a>
-      <div class="hero-nav-links">
-        <a class="hero-nav-link" href="#top">HOME</a>
-        <a class="hero-nav-link" href="#capabilities">SECTORS</a>
-        <a class="hero-nav-link" href="#about">CAREERS</a>
-        <a class="hero-nav-link" href="#work">NEWS</a>
-        <a class="hero-nav-link" href="#contact">CONTACT</a>
-      </div>
-    </nav>
-  </header>
-
-  <!-- Frame 2: solid black navbar (revealed on scroll) -->
-  <header class="site-header site-header--frame2" id="site-header-solid" aria-label="Primary navigation">
-    <nav class="hero-nav hero-nav--solid" aria-label="Main">
-      <a class="hero-nav-brand" href="#top" aria-label="Spookfish home">
-        <img src="assets/spookfish_heading.png" alt="Spookfish Innovations" class="hero-nav-heading">
       </a>
       <div class="hero-nav-links">
         <a class="hero-nav-link" href="#top">HOME</a>
@@ -292,11 +277,9 @@
     applyTheme(theme);
 
     // Scroll-linked Frame 1 -> Frame 2 transition
-    const frame1Nav = document.getElementById('site-header');
-    const frame2Nav = document.getElementById('site-header-solid');
+    const navBlackStrip = document.getElementById('nav-black-strip');
     const heroWordmark = document.getElementById('hero-wordmark');
     const heroFrame2 = document.getElementById('hero-frame2');
-    const heroSection = document.getElementById('top');
 
     function clamp(v, min, max) {
       return Math.min(max, Math.max(min, v));
@@ -315,11 +298,9 @@
       heroWordmark.style.transform = `translateY(${wordmarkY.toFixed(2)}px)`;
       heroWordmark.style.pointerEvents = wordmarkOpacity < 0.05 ? 'none' : 'auto';
 
-      // Black navbar: drops in from top (0.05 -> 0.35)
+      // Black strip: slides down behind the existing nav (nav stays fixed/stationary)
       const navT = clamp((p - 0.05) / 0.30, 0, 1);
-      frame2Nav.style.opacity = navT.toFixed(3);
-      frame2Nav.style.transform = `translateY(${(-100 * (1 - navT)).toFixed(2)}%)`;
-      frame2Nav.style.pointerEvents = navT > 0.1 ? 'auto' : 'none';
+      navBlackStrip.style.transform = `translateY(${(-100 * (1 - navT)).toFixed(2)}%)`;
 
       // Frame 2 content: fades in after wordmark (0.35 -> 0.75)
       const contentT = clamp((p - 0.35) / 0.40, 0, 1);
