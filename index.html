@@ -325,6 +325,15 @@
 
 
 
+    // Nav link active state (crimson on click)
+    const navLinks = Array.from(document.querySelectorAll('.hero-nav-link'));
+    navLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        navLinks.forEach((l) => l.classList.remove('is-active'));
+        link.classList.add('is-active');
+      });
+    });
+
     // Footer year
     document.getElementById('footer-year').textContent = new Date().getFullYear();
 

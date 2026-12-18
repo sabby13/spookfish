@@ -228,6 +228,12 @@ button {
   opacity: 0.72;
 }
 
+.hero-nav-link.is-active,
+.hero-nav-link:active {
+  color: #C82027;
+  opacity: 1;
+}
+
 /* Black strip behind existing nav (drops in on scroll) */
 .nav-black-strip {
   position: absolute;
