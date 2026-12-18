@@ -80,19 +80,21 @@ vec3 oklchToLinear(float L, float C, float h) {
 }
 
 vec3 spookfishPalette(float k) {
-  // Crimson red dominant, with dark/navy base, white/silver highlights, subtle steel blue.
-  vec3 crimson     = vec3(0.784, 0.125, 0.153); // #C82027
-  vec3 crimsonDeep = vec3(0.420, 0.060, 0.090);
-  vec3 navy        = vec3(0.039, 0.086, 0.200); // #0A1633
-  vec3 charcoal    = vec3(0.133, 0.133, 0.133); // #222222
+  // Crimson red dominant, with black/charcoal depth, a touch of white/silver, subtle steel blue.
+  vec3 crimson     = vec3(0.86, 0.12, 0.16);   // brighter Spookfish red
+  vec3 crimsonDeep = vec3(0.55, 0.06, 0.10);
+  vec3 black       = vec3(0.05, 0.05, 0.05);
+  vec3 charcoal    = vec3(0.16, 0.16, 0.16);   // #292929-ish dark gray/black
   vec3 steelBlue   = vec3(0.129, 0.561, 0.710); // #218FB5
-  vec3 silver      = vec3(0.949, 0.949, 0.949); // #F2F2F2
+  vec3 white       = vec3(1.0, 1.0, 1.0);
+  vec3 silver      = vec3(0.95, 0.95, 0.95);
 
-  if (k < 0.18) return mix(navy, crimsonDeep, smoothstep(0.0, 0.18, k));
-  if (k < 0.72) return mix(crimsonDeep, crimson, smoothstep(0.18, 0.72, k)); // dominant red band
-  if (k < 0.86) return mix(crimson, silver, smoothstep(0.72, 0.86, k) * 0.55);
-  if (k < 0.94) return mix(charcoal, steelBlue, smoothstep(0.86, 0.94, k) * 0.35);
-  return mix(crimson, navy, smoothstep(0.94, 1.0, k) * 0.25);
+  if (k < 0.12) return mix(black, charcoal, smoothstep(0.0, 0.12, k));
+  if (k < 0.22) return mix(charcoal, crimsonDeep, smoothstep(0.12, 0.22, k));
+  if (k < 0.78) return mix(crimsonDeep, crimson, smoothstep(0.22, 0.78, k)); // more prominent red
+  if (k < 0.90) return mix(crimson, white, smoothstep(0.78, 0.90, k) * 0.38);  // a lil bit of white
+  if (k < 0.96) return mix(silver, charcoal, smoothstep(0.90, 0.96, k) * 0.55); // white with black
+  return mix(crimson, steelBlue, smoothstep(0.96, 1.0, k) * 0.18);
 }
 
 float blueNoise(vec2 p, float frame) {
