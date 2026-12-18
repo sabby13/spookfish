@@ -80,21 +80,21 @@ vec3 oklchToLinear(float L, float C, float h) {
 }
 
 vec3 spookfishPalette(float k) {
-  // Crimson red dominant, with black/charcoal depth, a touch of white/silver, subtle steel blue.
-  vec3 crimson     = vec3(0.86, 0.12, 0.16);   // brighter Spookfish red
-  vec3 crimsonDeep = vec3(0.55, 0.06, 0.10);
-  vec3 black       = vec3(0.05, 0.05, 0.05);
-  vec3 charcoal    = vec3(0.16, 0.16, 0.16);   // #292929-ish dark gray/black
-  vec3 steelBlue   = vec3(0.129, 0.561, 0.710); // #218FB5
+  // More prominent crimson red, with black depth and noticeable white/silver highlights.
+  vec3 crimson     = vec3(0.95, 0.10, 0.16);   // vivid red
+  vec3 crimsonMid  = vec3(0.78, 0.12, 0.16);   // #C82027-ish
+  vec3 crimsonDeep = vec3(0.45, 0.05, 0.08);
+  vec3 black       = vec3(0.03, 0.03, 0.03);
+  vec3 charcoal    = vec3(0.18, 0.18, 0.18);
   vec3 white       = vec3(1.0, 1.0, 1.0);
-  vec3 silver      = vec3(0.95, 0.95, 0.95);
+  vec3 silver      = vec3(0.92, 0.92, 0.92);
 
-  if (k < 0.12) return mix(black, charcoal, smoothstep(0.0, 0.12, k));
-  if (k < 0.22) return mix(charcoal, crimsonDeep, smoothstep(0.12, 0.22, k));
-  if (k < 0.78) return mix(crimsonDeep, crimson, smoothstep(0.22, 0.78, k)); // more prominent red
-  if (k < 0.90) return mix(crimson, white, smoothstep(0.78, 0.90, k) * 0.38);  // a lil bit of white
-  if (k < 0.96) return mix(silver, charcoal, smoothstep(0.90, 0.96, k) * 0.55); // white with black
-  return mix(crimson, steelBlue, smoothstep(0.96, 1.0, k) * 0.18);
+  if (k < 0.10) return mix(black, crimsonDeep, smoothstep(0.0, 0.10, k));
+  if (k < 0.62) return mix(crimsonDeep, crimson, smoothstep(0.10, 0.62, k)); // strong red
+  if (k < 0.76) return mix(crimson, crimsonMid, smoothstep(0.62, 0.76, k));
+  if (k < 0.88) return mix(crimsonMid, white, smoothstep(0.76, 0.88, k) * 0.55); // visible white
+  if (k < 0.96) return mix(silver, black, smoothstep(0.88, 0.96, k) * 0.70);     // white + black
+  return mix(crimson, white, smoothstep(0.96, 1.0, k) * 0.20);
 }
 
 float blueNoise(vec2 p, float frame) {

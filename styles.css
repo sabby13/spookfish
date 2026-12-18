@@ -1599,8 +1599,8 @@ html[data-theme="light"] .statement-glass-meta {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(7,7,7,0.78) 0%, rgba(7,7,7,0.66) 38%, rgba(7,7,7,0.84) 100%),
-    radial-gradient(ellipse 60% 70% at 75% 40%, rgba(200, 32, 39, 0.08), transparent 70%);
+    linear-gradient(180deg, rgba(7,7,7,0.62) 0%, rgba(7,7,7,0.42) 38%, rgba(7,7,7,0.68) 100%),
+    radial-gradient(ellipse 60% 70% at 75% 40%, rgba(200, 32, 39, 0.10), transparent 70%);
 }
 
 .footer-content {
