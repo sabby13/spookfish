@@ -1599,8 +1599,8 @@ html[data-theme="light"] .statement-glass-meta {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(7,7,7,0.72) 0%, rgba(7,7,7,0.58) 35%, rgba(7,7,7,0.78) 100%),
-    radial-gradient(ellipse 60% 70% at 75% 40%, rgba(200, 32, 39, 0.10), transparent 70%);
+    linear-gradient(180deg, rgba(7,7,7,0.78) 0%, rgba(7,7,7,0.66) 38%, rgba(7,7,7,0.84) 100%),
+    radial-gradient(ellipse 60% 70% at 75% 40%, rgba(200, 32, 39, 0.08), transparent 70%);
 }
 
 .footer-content {
@@ -1610,54 +1610,48 @@ html[data-theme="light"] .statement-glass-meta {
 
 .footer-inner {
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(360px, 0.8fr);
-  gap: clamp(48px, 7vw, 104px);
-  padding-bottom: 48px;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
-  align-items: center;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 96px;
+  padding-bottom: 44px;
+  align-items: start;
+}
+
+.footer-brand {
+  max-width: 420px;
 }
 
 .footer-brand-image {
   display: block;
-  width: 100%;
-  max-width: 700px;
+  width: min(240px, 100%);
   height: auto;
-  object-fit: contain;
-  object-position: left center;
+  margin-bottom: 22px;
 }
 
 .footer-tagline {
-  margin: 26px 0 0;
-  max-width: 380px;
-  color: #a8a29a;
   font-size: 15px;
-  line-height: 1.8;
+  color: #b8b2ab;
+  margin: 0;
+  max-width: 340px;
+  line-height: 1.85;
 }
 
 .footer-cols {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: clamp(20px, 3vw, 40px);
+  grid-template-columns: repeat(2, minmax(160px, 220px));
+  gap: 72px;
+  justify-content: end;
+  align-items: start;
+  padding-top: 10px;
 }
 
 .footer-heading {
   font-family: 'Canva Sans', 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: #f2eee9;
   margin: 0 0 20px 0;
-}
-
-.footer-heading::before {
-  content: "";
-  width: 18px;
-  height: 1px;
-  background: #C82027;
 }
 
 .footer-links {
@@ -1666,12 +1660,12 @@ html[data-theme="light"] .statement-glass-meta {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .footer-links a {
   font-size: 15px;
-  color: #b7b2ac;
+  color: #b8b2ab;
   text-decoration: none;
   transition: color var(--transition);
 }
@@ -1680,71 +1674,43 @@ html[data-theme="light"] .statement-glass-meta {
   color: #f2eee9;
 }
 
-.footer-social-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.footer-social-icon {
-  width: 16px;
-  height: 16px;
-  flex-shrink: 0;
-  color: #cfcfcf;
-  transition: color var(--transition);
-}
-
-.footer-social-link:hover .footer-social-icon {
-  color: #C82027;
-}
-
-.footer-links .footer-email {
+.footer-email {
   word-break: break-word;
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-underline-offset: 6px;
-  transition: color var(--transition), text-decoration-color var(--transition);
-}
-
-.footer-links .footer-email:hover {
-  text-decoration-color: #C82027;
 }
 
 .footer-contact-note {
-  margin: 14px 0 0;
+  margin: 18px 0 0 0;
   font-size: 13px;
-  line-height: 1.75;
-  color: #7f7a74;
-  max-width: 240px;
+  line-height: 1.8;
+  color: #8d8781;
+  max-width: 260px;
 }
 
 .footer-bottom {
-  display: flex;
-  align-items: flex-start;
-  justify-content: flex-end;
-  gap: 24px;
-  padding: 24px 0 34px;
-  flex-wrap: wrap;
+  padding: 0 0 34px;
+}
+
+.footer-divider {
+  width: 100%;
+  height: 1px;
+  background: rgba(255,255,255,0.12);
+  margin: 0 0 22px 0;
 }
 
 .footer-legal {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
-  text-align: right;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px 40px;
+  flex-wrap: wrap;
 }
 
-.footer-copy,
-.footer-note {
+.footer-copy {
   font-family: 'Canva Sans', 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.7;
-  color: #8a857f;
+  color: #9a958f;
   margin: 0;
-}
-
-.footer-note {
-  color: #7a7570;
 }
 
 /* ===========================================
@@ -1822,6 +1788,12 @@ html[data-theme="light"] .statement-glass-meta {
   .footer-inner {
     grid-template-columns: 1fr;
     gap: 44px;
+  }
+
+  .footer-cols {
+    justify-content: start;
+    padding-top: 0;
+    gap: 48px;
   }
 }
 
