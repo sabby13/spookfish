@@ -14,11 +14,14 @@
 <body>
   <!-- Single navigation (stays fixed); black strip slides in behind on scroll -->
   <header class="site-header" id="site-header" aria-label="Primary navigation">
-    <div class="nav-black-strip" id="nav-black-strip" aria-hidden="true"></div>
+    <div class="nav-black-strip" id="nav-black-strip" aria-hidden="true">
+      <div class="nav-black-strip-inner">
+        <img src="assets/spookfish_heading.png" alt="" class="nav-strip-heading">
+      </div>
+    </div>
     <nav class="hero-nav" aria-label="Main">
       <a class="hero-nav-brand" href="#top" aria-label="Spookfish home">
         <img src="assets/spookfish_logo.png" alt="Spookfish" class="hero-nav-logo">
-        <img src="assets/spookfish_heading.png" alt="" aria-hidden="true" class="hero-nav-heading-reveal" id="nav-heading-reveal">
       </a>
       <div class="hero-nav-links">
         <a class="hero-nav-link" href="#top">HOME</a>
@@ -317,7 +320,6 @@
 
     // Scroll-linked Frame 1 -> Frame 2 transition
     const navBlackStrip = document.getElementById('nav-black-strip');
-    const navHeadingReveal = document.getElementById('nav-heading-reveal');
     const heroWordmark = document.getElementById('hero-wordmark');
     const heroFrame2 = document.getElementById('hero-frame2');
 
@@ -339,14 +341,9 @@
       heroWordmark.style.pointerEvents = wordmarkOpacity < 0.05 ? 'none' : 'auto';
 
       // Black strip: slides down behind the existing nav (nav stays fixed/stationary)
+      // Heading is inside the strip, so it moves down together with it.
       const navT = clamp((p - 0.05) / 0.30, 0, 1);
       navBlackStrip.style.transform = `translateY(${(-100 * (1 - navT)).toFixed(2)}%)`;
-
-      // Heading image comes in with the black strip (S logo and menu stay in place)
-      navHeadingReveal.style.opacity = navT.toFixed(3);
-      navHeadingReveal.style.transform = `translateY(${(-10 * (1 - navT)).toFixed(2)}px)`;
-      navHeadingReveal.style.maxWidth = `${(220 * navT).toFixed(1)}px`;
-      navHeadingReveal.style.marginLeft = `${(12 * navT).toFixed(1)}px`;
 
       // Frame 2 content: fades in after wordmark (0.35 -> 0.75)
       const contentT = clamp((p - 0.35) / 0.40, 0, 1);
