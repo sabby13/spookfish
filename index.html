@@ -284,72 +284,81 @@
 
   <!-- Footer -->
   <footer class="site-footer" id="footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <div class="footer-brand-mark">
-          <img src="assets/spookfish_logo.png" alt="Spookfish" class="footer-brand-logo" />
-          <div class="footer-brand-name">
-            <span class="footer-brand-name-main">SPOOKFISH</span>
-            <span class="footer-brand-name-sub">INNOVATIONS</span>
-          </div>
-        </div>
-        <p class="footer-tagline">Intelligent vision machines for real-world industrial inspection.</p>
-      </div>
-
-      <div class="footer-cols">
-        <div class="footer-col">
-          <p class="footer-heading">Navigate</p>
-          <ul class="footer-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about-us">About Us</a></li>
-            <li><a href="#capabilities">Capabilities</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <p class="footer-heading">Connect</p>
-          <ul class="footer-links">
-            <li>
-              <a class="footer-social-link" href="https://www.linkedin.com/company/spookfishinnovations/about/" target="_blank" rel="noopener noreferrer" aria-label="Spookfish Innovations on LinkedIn">
-                <svg class="footer-social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.86-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.64-1.86 3.37-1.86 3.61 0 4.27 2.37 4.27 5.45v6.3ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM3.56 20.45h3.56V9H3.56v11.45Z"/></svg>
-                <span>LinkedIn</span>
-              </a>
-            </li>
-            <li>
-              <a class="footer-social-link" href="https://www.facebook.com/SpookfishInnovations/" target="_blank" rel="noopener noreferrer" aria-label="Spookfish Innovations on Facebook">
-                <svg class="footer-social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.92 3.78-3.92 1.1 0 2.24.2 2.24.2v2.47H15.2c-1.24 0-1.63.78-1.63 1.58v1.88h2.78l-.44 2.91h-2.34V20A10 10 0 0 0 22 12.06Z"/></svg>
-                <span>Facebook</span>
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <p class="footer-heading">Get in touch</p>
-          <ul class="footer-links">
-            <li><a class="footer-email" href="mailto:innovate@spookfish.vision">innovate@spookfish.vision</a></li>
-          </ul>
-          <p class="footer-contact-note">For partnerships, product enquiries, and careers.</p>
-        </div>
-      </div>
+    <div class="footer-shader-wrap" aria-hidden="true">
+      <canvas id="footer-shader-canvas" class="footer-shader-canvas"></canvas>
+      <div class="footer-shader-overlay"></div>
     </div>
 
-    <div class="container footer-bottom">
-      <div class="footer-legal">
-        <p class="footer-copy">2026 &copy; Spookfish Innovations Pvt Ltd. (Bangalore, India)</p>
-        <p class="footer-copy">2026 &copy; Spookfish Innovations Ltd. (Bristol, UK)</p>
+    <div class="footer-content">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <div class="footer-brand-mark">
+            <img src="assets/spookfish_logo.png" alt="Spookfish" class="footer-brand-logo" />
+            <div class="footer-brand-name">
+              <span class="footer-brand-name-main">SPOOKFISH</span>
+              <span class="footer-brand-name-sub">INNOVATIONS</span>
+            </div>
+          </div>
+          <p class="footer-tagline">Intelligent vision machines for real-world industrial inspection.</p>
+        </div>
+
+        <div class="footer-cols">
+          <div class="footer-col">
+            <p class="footer-heading">Navigate</p>
+            <ul class="footer-links">
+              <li><a href="#home">Home</a></li>
+              <li><a href="#about-us">About Us</a></li>
+              <li><a href="#capabilities">Capabilities</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <p class="footer-heading">Connect</p>
+            <ul class="footer-links">
+              <li>
+                <a class="footer-social-link" href="https://www.linkedin.com/company/spookfishinnovations/about/" target="_blank" rel="noopener noreferrer" aria-label="Spookfish Innovations on LinkedIn">
+                  <svg class="footer-social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.86-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.64-1.86 3.37-1.86 3.61 0 4.27 2.37 4.27 5.45v6.3ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM3.56 20.45h3.56V9H3.56v11.45Z"/></svg>
+                  <span>LinkedIn</span>
+                </a>
+              </li>
+              <li>
+                <a class="footer-social-link" href="https://www.facebook.com/SpookfishInnovations/" target="_blank" rel="noopener noreferrer" aria-label="Spookfish Innovations on Facebook">
+                  <svg class="footer-social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.92 3.78-3.92 1.1 0 2.24.2 2.24.2v2.47H15.2c-1.24 0-1.63.78-1.63 1.58v1.88h2.78l-.44 2.91h-2.34V20A10 10 0 0 0 22 12.06Z"/></svg>
+                  <span>Facebook</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <p class="footer-heading">Get in touch</p>
+            <ul class="footer-links">
+              <li><a class="footer-email" href="mailto:innovate@spookfish.vision">innovate@spookfish.vision</a></li>
+            </ul>
+            <p class="footer-contact-note">For partnerships, product enquiries, and careers.</p>
+          </div>
+        </div>
       </div>
-      <p class="footer-note">Built for precision.</p>
+
+      <div class="container footer-bottom">
+        <div class="footer-legal">
+          <p class="footer-copy">2026 &copy; Spookfish Innovations Pvt Ltd. (Bangalore, India)</p>
+          <p class="footer-copy">2026 &copy; Spookfish Innovations Ltd. (Bristol, UK)</p>
+        </div>
+        <p class="footer-note">Built for precision.</p>
+      </div>
     </div>
   </footer>
 
   <script type="module">
     import { createShader } from './shader.js';
+    import { createShader as createFooterShader } from './footer-shader.js';
 
     const canvas = document.getElementById('shader-canvas');
     const header = document.getElementById('site-header');
     const root = document.documentElement;
+    const footerCanvas = document.getElementById('footer-shader-canvas');
 
     // Read initial theme from localStorage or default to dark
     const stored = localStorage.getItem('spookfish-theme');
@@ -360,6 +369,7 @@
       root.dataset.theme = next;
       localStorage.setItem('spookfish-theme', next);
       if (shader) shader.setTheme(next);
+      if (footerShader) footerShader.setTheme(next);
     }
 
     // Initialize shader
@@ -377,6 +387,23 @@
       // Fallback: hide canvas, the CSS background will show
       canvas.style.display = 'none';
       document.querySelector('.hero-canvas-wrap').classList.add('shader-fallback');
+    }
+
+    // Initialize footer shader
+    let footerShader = null;
+    try {
+      if (footerCanvas) {
+        footerShader = createFooterShader(footerCanvas, {
+          theme,
+          background: {
+            dark: '#070707',
+            light: '#f2f2f2'
+          }
+        });
+      }
+    } catch (err) {
+      console.warn('Footer shader could not be initialized:', err);
+      if (footerCanvas) footerCanvas.style.display = 'none';
     }
 
     // Apply initial theme to document
