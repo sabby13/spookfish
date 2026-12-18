@@ -363,7 +363,7 @@ button {
   left: calc(44px + 34px + 12px); /* header left padding + S logo + gap */
   top: 50%;
   transform: translateY(-50%);
-  height: 28px;
+  height: 67px;
   width: auto;
   display: block;
   object-fit: contain;
