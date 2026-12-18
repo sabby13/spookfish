@@ -1307,6 +1307,56 @@ html[data-theme="light"] .statement-glass-meta {
 }
 
 /* ===========================================
+   Clients
+   =========================================== */
+.section-clients {
+  background: #ffffff;
+  color: #1a1a1a;
+  padding: 104px 0 112px;
+}
+
+.clients-header {
+  margin-bottom: 52px;
+}
+
+.section-clients .eyebrow {
+  color: #666666;
+}
+
+.section-clients .eyebrow-line {
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.clients-title {
+  color: #1a1a1a;
+}
+
+.clients-lead {
+  color: #666666;
+}
+
+.clients-media {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.clients-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+@media (max-width: 640px) {
+  .section-clients {
+    padding: 72px 0 80px;
+  }
+  .clients-header {
+    margin-bottom: 36px;
+  }
+}
+
+/* ===========================================
    Footer
    =========================================== */
 .site-footer {

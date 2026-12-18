@@ -268,6 +268,20 @@
     </section>
   </main>
 
+  <!-- Clients -->
+  <section class="section section-clients" id="clients">
+    <div class="container">
+      <div class="section-header section-header--center clients-header reveal">
+        <p class="eyebrow eyebrow--center"><span class="eyebrow-line" aria-hidden="true"></span><span>Trusted by</span><span class="eyebrow-line" aria-hidden="true"></span></p>
+        <h2 class="section-title clients-title">Our Clients</h2>
+        <p class="section-lead clients-lead">Trusted by teams building quality at scale.</p>
+      </div>
+      <div class="clients-media reveal">
+        <img src="assets/clients.png" alt="Spookfish Innovations clients" class="clients-image" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
   <!-- Footer -->
   <footer class="site-footer" id="footer">
     <div class="container footer-inner">
@@ -481,7 +495,7 @@
 
 
     // Reveal on scroll (subtle)
-    const revealTargets = document.querySelectorAll('.capability-card, .value-item, .statement-visual, .statement-content, .section-header, .cta-inner, .about-us-media, .about-us-content');
+    const revealTargets = document.querySelectorAll('.capability-card, .value-item, .statement-visual, .statement-content, .section-header, .cta-inner, .about-us-media, .about-us-content, .clients-header, .clients-media');
     revealTargets.forEach((el) => el.classList.add('reveal'));
 
     // About video: autoplay muted when visible, pause/resume on scroll
