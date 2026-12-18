@@ -98,6 +98,32 @@
       </div>
     </section>
 
+    <!-- About Us -->
+    <section class="section section-about-us" id="about-us">
+      <div class="container about-us-layout">
+        <div class="about-us-media reveal">
+          <div class="about-us-video">
+            <iframe
+              src="https://www.youtube.com/embed/ajUSDTwj_GQ"
+              title="Spookfish Innovations"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen></iframe>
+          </div>
+        </div>
+        <div class="about-us-content reveal">
+          <h2 class="about-us-heading">ABOUT US</h2>
+          <p class="about-us-text">
+            Spookfish Innovations solve complex manufacturing challenges using cutting-edge computer vision and machine learning techniques.
+          </p>
+          <p class="about-us-text">
+            Our team of scientists and engineers endeavour to deliver intelligent vision machines that dramatically improve industrial quality inspection in the Pharmaceutical and FMCG sectors.
+          </p>
+        </div>
+      </div>
+    </section>
+
     <!-- Capabilities -->
     <section class="section section-capabilities" id="capabilities">
       <div class="container">
@@ -433,7 +459,7 @@
     document.getElementById('footer-year').textContent = new Date().getFullYear();
 
     // Reveal on scroll (subtle)
-    const revealTargets = document.querySelectorAll('.capability-card, .value-item, .statement-visual, .statement-content, .section-header, .cta-inner');
+    const revealTargets = document.querySelectorAll('.capability-card, .value-item, .statement-visual, .statement-content, .section-header, .cta-inner, .about-us-media, .about-us-content');
     revealTargets.forEach((el) => el.classList.add('reveal'));
 
     if ('IntersectionObserver' in window) {
