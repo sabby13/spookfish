@@ -225,7 +225,8 @@ button {
 }
 
 .hero-nav-link:hover {
-  opacity: 0.72;
+  color: #C82027;
+  opacity: 1;
 }
 
 .hero-nav-link.is-active,
