@@ -100,20 +100,21 @@
 
     <!-- About Us -->
     <section class="section section-about-us" id="about-us">
-      <div class="container about-us-layout">
-        <div class="about-us-media reveal">
+      <div class="container about-us-layout" id="about-us-layout">
+        <div class="about-us-media">
           <div class="about-us-video" id="about-video-wrap">
-            <iframe
-              id="about-youtube-player"
-              src="https://www.youtube.com/embed/ajUSDTwj_GQ?enablejsapi=1&mute=1&playsinline=1&rel=0&modestbranding=1"
-              title="Spookfish Innovations"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen></iframe>
+            <video
+              id="about-video"
+              class="about-us-video-el"
+              src="assets/about_us.mp4"
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              controls></video>
           </div>
         </div>
-        <div class="about-us-content reveal">
+        <div class="about-us-content">
           <h2 class="about-us-heading">ABOUT US</h2>
           <p class="about-us-text">
             Spookfish Innovations solve complex manufacturing challenges using cutting-edge computer vision and machine learning techniques.
@@ -571,63 +572,40 @@
 
 
     // Reveal on scroll (subtle)
-    const revealTargets = document.querySelectorAll('.capability-card, .value-item, .statement-visual, .statement-content, .section-header, .cta-inner, .about-us-media, .about-us-content, .clients-header, .clients-media');
+    const revealTargets = document.querySelectorAll('.capability-card, .value-item, .statement-visual, .statement-content, .section-header, .cta-inner, .clients-header, .clients-media');
     revealTargets.forEach((el) => el.classList.add('reveal'));
 
-    // About video: autoplay muted when visible, pause/resume on scroll
-    (function initAboutVideo() {
-      const wrap = document.getElementById('about-video-wrap');
-      const iframe = document.getElementById('about-youtube-player');
-      if (!wrap || !iframe) return;
+    // About Us: local video + intro shrink animation
+    (function initAboutUs() {
+      const layout = document.getElementById('about-us-layout');
+      const video = document.getElementById('about-video');
+      if (!layout) return;
 
-      let player = null;
-      let ready = false;
-      let isVisible = false;
-
-      function loadYT() {
-        if (window.YT && window.YT.Player) return Promise.resolve();
-        if (window.__ytApiPromise) return window.__ytApiPromise;
-        window.__ytApiPromise = new Promise((resolve) => {
-          const prev = window.onYouTubeIframeAPIReady;
-          window.onYouTubeIframeAPIReady = () => { if (typeof prev === 'function') prev(); resolve(); };
-          const tag = document.createElement('script');
-          tag.src = 'https://www.youtube.com/iframe_api';
-          document.head.appendChild(tag);
-        });
-        return window.__ytApiPromise;
-      }
-
-      function sync() {
-        if (!ready || !player) return;
-        try {
-          if (isVisible) {
-            player.mute();
-            player.playVideo();
-          } else {
-            player.pauseVideo();
-          }
-        } catch (e) {
-          // ignore player state errors
-        }
-      }
+      let hasExpanded = false;
 
       const io = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
-          if (entry.target !== wrap) return;
-          isVisible = entry.isIntersecting && entry.intersectionRatio >= 0.35;
-          sync();
+          if (entry.target !== layout) return;
+          const visible = entry.isIntersecting && entry.intersectionRatio >= 0.35;
+
+          if (video) {
+            if (visible) {
+              const p = video.play();
+              if (p && typeof p.catch === 'function') p.catch(() => {});
+            } else {
+              video.pause();
+            }
+          }
+
+          if (visible && !hasExpanded) {
+            hasExpanded = true;
+            // Start wide, then shrink to the normal layout for a "reveal" feel.
+            setTimeout(() => layout.classList.add('is-expanded'), 450);
+          }
         });
       }, { threshold: [0, 0.35, 0.6] });
 
-      io.observe(wrap);
-
-      loadYT().then(() => {
-        player = new YT.Player('about-youtube-player', {
-          events: {
-            onReady: () => { ready = true; sync(); }
-          }
-        });
-      }).catch(() => {});
+      io.observe(layout);
     })();
 
     if ('IntersectionObserver' in window) {
