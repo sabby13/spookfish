@@ -348,7 +348,7 @@ button {
 .nav-black-strip {
   position: absolute;
   inset: 0;
-  background: #000000;
+  background: #090909;
   transform: translateY(-100%);
   will-change: transform;
   z-index: 0;
