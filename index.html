@@ -432,6 +432,17 @@
     window.addEventListener('resize', updateHeroTransition);
     updateHeroTransition();
 
+    // Turn the navbar strip pure black only while the LATEST NEWS section is active
+    const latestNewsSection = document.getElementById('latest-news');
+    if (latestNewsSection && navBlackStrip) {
+      const newsObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          navBlackStrip.classList.toggle('is-latest-news', entry.isIntersecting);
+        });
+      }, { rootMargin: '-72px 0px -80% 0px', threshold: 0 });
+      newsObserver.observe(latestNewsSection);
+    }
+
 
 
     // Nav link active state (crimson on click)

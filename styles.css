@@ -354,6 +354,10 @@ button {
   z-index: 0;
 }
 
+.nav-black-strip.is-latest-news {
+  background: #000000;
+}
+
 .nav-black-strip-inner {
   position: relative;
   width: 100%;
