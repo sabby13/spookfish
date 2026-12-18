@@ -245,19 +245,18 @@ button {
 
 .sectors-menu-panel {
   display: flex;
-  align-items: stretch;
-  background: #090909;
+  align-items: flex-start;
+  background: transparent;
   color: #e6e6e6;
-  min-width: 420px;
-  border: 1px solid rgba(255,255,255,0.08);
-  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  min-width: 0;
 }
 
 .sectors-categories {
   width: 210px;
   min-width: 210px;
-  border-right: 1px solid rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.08);
   background: #090909;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
 }
 
 .sectors-category {
@@ -302,22 +301,25 @@ button {
 .sectors-submenu {
   width: 210px;
   min-width: 210px;
-  background: #090909;
+  background: transparent;
   position: relative;
 }
 
 .sectors-submenu-group {
   display: none;
   background: #090909;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-left: 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
 }
 
 .sectors-submenu-group.is-active {
   display: block;
 }
 
-.sectors-submenu-group[data-sector-panel="pharmaceuticals"] { padding-top: 0; }
-.sectors-submenu-group[data-sector-panel="fmcg"] { padding-top: 52px; }
-.sectors-submenu-group[data-sector-panel="automation"] { padding-top: 104px; }
+.sectors-submenu-group[data-sector-panel="pharmaceuticals"] { margin-top: 0; }
+.sectors-submenu-group[data-sector-panel="fmcg"] { margin-top: 52px; }
+.sectors-submenu-group[data-sector-panel="automation"] { margin-top: 104px; }
 
 .sectors-submenu-item {
   min-height: 52px;
