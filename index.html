@@ -22,7 +22,45 @@
       </a>
       <div class="hero-nav-links">
         <a class="hero-nav-link" href="#top">HOME</a>
-        <a class="hero-nav-link" href="#capabilities">SECTORS</a>
+        <div class="nav-item nav-item--sectors" id="sectors-nav-item">
+          <a class="hero-nav-link hero-nav-link--sectors" href="#capabilities" id="sectors-link" aria-haspopup="true" aria-expanded="false">SECTORS</a>
+          <div class="sectors-menu" id="sectors-menu" role="menu" aria-label="Sectors menu">
+            <div class="sectors-menu-panel">
+              <div class="sectors-categories" aria-label="Sector categories">
+                <button type="button" class="sectors-category is-active" data-sector="pharmaceuticals">
+                  <span class="sectors-category-label">Pharmaceuticals</span>
+                  <svg class="sectors-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                </button>
+                <button type="button" class="sectors-category" data-sector="fmcg">
+                  <span class="sectors-category-label">FMCG</span>
+                  <svg class="sectors-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                </button>
+                <button type="button" class="sectors-category" data-sector="automation">
+                  <span class="sectors-category-label">Automation</span>
+                  <svg class="sectors-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                </button>
+              </div>
+              <div class="sectors-submenu" aria-label="Sector items">
+                <div class="sectors-submenu-group is-active" data-sector-panel="pharmaceuticals">
+                  <a class="sectors-submenu-item" href="#work">Marlin</a>
+                  <a class="sectors-submenu-item" href="#work">Snipe</a>
+                </div>
+                <div class="sectors-submenu-group" data-sector-panel="fmcg">
+                  <a class="sectors-submenu-item" href="#work">Snipe D</a>
+                </div>
+                <div class="sectors-submenu-group" data-sector-panel="automation">
+                  <a class="sectors-submenu-item" href="#work">Microps Xi</a>
+                  <a class="sectors-submenu-item" href="#work">Microps X</a>
+                  <a class="sectors-submenu-item" href="#work">Microps C</a>
+                  <a class="sectors-submenu-item" href="#work">Discus</a>
+                  <a class="sectors-submenu-item" href="#work">Clarion</a>
+                  <a class="sectors-submenu-item" href="#work">Harlequin</a>
+                  <a class="sectors-submenu-item" href="#work">FCube</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
         <a class="hero-nav-link" href="#about">CAREERS</a>
         <a class="hero-nav-link" href="#work">NEWS</a>
         <a class="hero-nav-link" href="#contact">CONTACT</a>
@@ -332,6 +370,66 @@
         navLinks.forEach((l) => l.classList.remove('is-active'));
         link.classList.add('is-active');
       });
+    });
+
+    // SECTORS dropdown / mega-menu
+    const sectorsItem = document.getElementById('sectors-nav-item');
+    const sectorsLink = document.getElementById('sectors-link');
+    const sectorsMenu = document.getElementById('sectors-menu');
+    const sectorCategories = Array.from(document.querySelectorAll('.sectors-category'));
+    const sectorPanels = Array.from(document.querySelectorAll('.sectors-submenu-group'));
+    let sectorsCloseTimer = null;
+
+    function openSectorsMenu() {
+      clearTimeout(sectorsCloseTimer);
+      sectorsMenu.classList.add('is-open');
+      sectorsLink.setAttribute('aria-expanded', 'true');
+    }
+
+    function closeSectorsMenu() {
+      clearTimeout(sectorsCloseTimer);
+      sectorsMenu.classList.remove('is-open');
+      sectorsLink.setAttribute('aria-expanded', 'false');
+    }
+
+    function scheduleCloseSectorsMenu() {
+      clearTimeout(sectorsCloseTimer);
+      sectorsCloseTimer = setTimeout(closeSectorsMenu, 180);
+    }
+
+    function setActiveSector(sector) {
+      sectorCategories.forEach((btn) => btn.classList.toggle('is-active', btn.dataset.sector === sector));
+      sectorPanels.forEach((panel) => panel.classList.toggle('is-active', panel.dataset.sectorPanel === sector));
+    }
+
+    sectorsItem.addEventListener('mouseenter', openSectorsMenu);
+    sectorsItem.addEventListener('mouseleave', scheduleCloseSectorsMenu);
+    sectorsMenu.addEventListener('mouseenter', openSectorsMenu);
+    sectorsMenu.addEventListener('mouseleave', scheduleCloseSectorsMenu);
+
+    sectorsLink.addEventListener('click', (e) => {
+      // keep anchor behavior but also toggle menu
+      e.preventDefault();
+      if (sectorsMenu.classList.contains('is-open')) {
+        closeSectorsMenu();
+      } else {
+        openSectorsMenu();
+      }
+    });
+
+    sectorCategories.forEach((btn) => {
+      const activate = () => setActiveSector(btn.dataset.sector);
+      btn.addEventListener('mouseenter', activate);
+      btn.addEventListener('click', activate);
+      btn.addEventListener('focus', activate);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!sectorsItem.contains(e.target)) closeSectorsMenu();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeSectorsMenu();
     });
 
     // Footer year

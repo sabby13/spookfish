@@ -235,6 +235,125 @@ button {
   opacity: 1;
 }
 
+/* SECTORS dropdown / mega-menu */
+.nav-item--sectors {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.sectors-menu {
+  position: absolute;
+  top: calc(100% + 18px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: none;
+  z-index: 120;
+}
+
+.sectors-menu.is-open {
+  display: block;
+}
+
+.sectors-menu-panel {
+  display: flex;
+  align-items: stretch;
+  background: #ffffff;
+  color: #333333;
+  min-width: 420px;
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.sectors-categories {
+  width: 210px;
+  min-width: 210px;
+  border-right: 1px solid rgba(0,0,0,0.08);
+  background: #ffffff;
+}
+
+.sectors-category {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+  color: #4a4a4a;
+  font-family: 'Canva Sans', 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sectors-category:last-child {
+  border-bottom: 0;
+}
+
+.sectors-category:hover,
+.sectors-category.is-active {
+  background: #C82027;
+  color: #ffffff;
+}
+
+.sectors-category-label {
+  flex: 1;
+}
+
+.sectors-chevron {
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+.sectors-submenu {
+  width: 210px;
+  min-width: 210px;
+  background: #ffffff;
+  position: relative;
+}
+
+.sectors-submenu-group {
+  display: none;
+  background: #ffffff;
+}
+
+.sectors-submenu-group.is-active {
+  display: block;
+}
+
+.sectors-submenu-group[data-sector-panel="pharmaceuticals"] { padding-top: 0; }
+.sectors-submenu-group[data-sector-panel="fmcg"] { padding-top: 52px; }
+.sectors-submenu-group[data-sector-panel="automation"] { padding-top: 104px; }
+
+.sectors-submenu-item {
+  min-height: 52px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+  color: #4a4a4a;
+  font-family: 'Canva Sans', 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.2;
+  text-decoration: none;
+  background: #ffffff;
+}
+
+.sectors-submenu-item:last-child {
+  border-bottom: 0;
+}
+
+.sectors-submenu-item:hover {
+  color: #C82027;
+}
+
 /* Black strip behind existing nav (drops in on scroll) */
 .nav-black-strip {
   position: absolute;
