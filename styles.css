@@ -1960,9 +1960,7 @@ html[data-theme="light"] .site-footer {
   }
 
   .nav-strip-heading {
-    left: 50%;
-    height: 34px;
-    transform: translate(-50%, -50%);
+    display: none;
   }
 
   .hero {
